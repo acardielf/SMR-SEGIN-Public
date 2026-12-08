@@ -2,3 +2,5 @@
 UD2P2-Cryptography/E1/exercise_verification.sh
 # Script trampa de E1 (descarga directa desde Moodle): no va en el repositorio
 UD2P2-Cryptography/E1/exercise_verification(1).sh
+# Script de E3 descifrado: solo local, nunca al repositorio
+UD2P2-Cryptography/E3/analisis_sistema.sh
