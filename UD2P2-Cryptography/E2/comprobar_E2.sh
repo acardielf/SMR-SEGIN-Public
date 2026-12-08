@@ -17,6 +17,7 @@
 
 CLAVE="SMR-SEGIN-E2-shared-key"
 ALGO_PEDIDO=10           # Identificador OpenPGP de TWOFISH (RFC 4880)
+EJEMPLO="Este mensaje NO sirve como solucion al ejercicio"   # Mensaje del ejemplo de Moodle
 
 ok()   { printf '\033[32m  ✔ %s\033[0m\n' "$*"; }
 mal()  { printf '\033[31m  ✘ %s\033[0m\n' "$*"; }
@@ -127,6 +128,11 @@ if [ -s "$TMP/claro.txt" ]; then
     head -c 2000 "$TMP/claro.txt"
     [ "$(tail -c 1 "$TMP/claro.txt" | od -An -c | tr -d ' ')" = '\n' ] || echo
     echo "----------------------------------------"
+    if [ "$(tr -d '\r' < "$TMP/claro.txt" | sed -e 's/[[:space:]]*$//' -e '/^$/d')" = "$EJEMPLO" ]; then
+        echo
+        mal "Este es el mensaje de ejemplo del enunciado. ¡Cifra tu propio mensaje!"
+        FALLO=1
+    fi
 else
     mal "El mensaje descifrado está vacío. ¡Escribe algo!"
     FALLO=1
