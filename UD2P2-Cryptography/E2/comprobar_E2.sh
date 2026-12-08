@@ -128,6 +128,7 @@ if [ -s "$TMP/claro.txt" ]; then
     head -c 2000 "$TMP/claro.txt"
     [ "$(tail -c 1 "$TMP/claro.txt" | od -An -c | tr -d ' ')" = '\n' ] || echo
     echo "----------------------------------------"
+    info "¿Aparecen tu nombre y apellidos? Son obligatorios: sin ellos no se sabe que el mensaje es tuyo."
     if [ "$(tr -d '\r' < "$TMP/claro.txt" | sed -e 's/[[:space:]]*$//' -e '/^$/d')" = "$EJEMPLO" ]; then
         echo
         mal "Este es el mensaje de ejemplo del enunciado. ¡Cifra tu propio mensaje!"
